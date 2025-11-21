@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Авторизація | Шифрування даних</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+    <div class="card">
+        <h2 class="card-title">Панель входу</h2>
+        <p class="card-subtitle">
+            Авторизуйтесь як адміністратор або користувач. Дані користувачів зберігаються у LocalStorage у зашифрованому вигляді,
+            а паролі — тільки у вигляді хешів.
+        </p>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="login">Вхід</button>
+            <button class="tab-button" data-tab="register">Реєстрація</button>
+        </div>
+
+        <div class="tab-content active" id="tab-login">
+            <form id="loginForm" novalidate>
+                <div class="field">
+                    <label for="loginIdentifier">Логін / Email</label>
+                    <input type="text" id="loginIdentifier" placeholder="weedonttalkagain або name@example.com">
+                    <small class="error"></small>
+                </div>
+
+                <div class="field">
+                    <label for="loginPassword">Пароль</label>
+                    <input type="password" id="loginPassword" placeholder="Введіть пароль">
+                    <small class="error"></small>
+                    <div class="checkbox-block">
+                        <input type="checkbox" id="showLoginPassword">
+                        <label for="showLoginPassword">Показати пароль</label>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="isAdminLogin">
+                        <span>Увійти як адміністратор</span>
+                    </label>
+                </div>
+
+                <button type="submit" id="loginSubmit">Увійти</button>
+            </form>
+        </div>
+
+        <div class="tab-content" id="tab-register">
+            <form id="registerForm" novalidate>
+                <div class="field">
+                    <label for="regName">Ім'я</label>
+                    <input type="text" id="regName" placeholder="Наприклад, Катерина">
+                    <small class="error"></small>
+                </div>
+
+                <div class="field">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" placeholder="name@example.com">
+                    <small class="error"></small>
+                </div>
+
+                <div class="field">
+                    <label for="regPassword">Пароль</label>
+                    <input type="password" id="regPassword" placeholder="Мінімум 8 символів">
+                    <small class="error"></small>
+                    <div class="password-panel">
+                        <p class="panel-title">Вимоги до пароля:</p>
+                        <ul>
+                            <li data-rule="length" class="invalid">мінімум 8 символів</li>
+                            <li data-rule="upper" class="invalid">хоча б одна Велика літера</li>
+                            <li data-rule="lower" class="invalid">хоча б одна мала літера</li>
+                            <li data-rule="digit" class="invalid">хоча б одна цифра</li>
+                            <li data-rule="special" class="invalid">хоча б один спецсимвол (!@#$%^&amp;*)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <button type="submit" id="registerSubmit">Зареєструватися</button>
+            </form>
+        </div>
+
+        <div class="hint-links">
+            <a href="admin.html">Перейти до сторінки адміністратора</a>
+            <a href="user.html">Перейти до сторінки користувача</a>
+        </div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

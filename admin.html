@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Адміністратор | Шифрування даних</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+    <div class="card wide">
+        <h2 class="card-title">Панель адміністратора</h2>
+        <p class="card-subtitle">
+            Нижче відображено всіх зареєстрованих користувачів. Дані зчитуються з LocalStorage, дешифруються
+            та подаються у вигляді таблиці. Паролі зберігаються тільки у вигляді хешів і не відображаються.
+        </p>
+
+        <div class="admin-info">
+            <span class="badge badge-admin">Вхід як: адміністратор</span>
+            <button id="logoutAdmin" class="secondary-button">Вийти</button>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Ім'я</th>
+                    <th>Email</th>
+                    <th>Пароль</th>
+                    <th>Дії</th>
+                </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                <!-- Рядки генеруються з JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <p class="small-note">
+            Примітка: навіть адміністратор не бачить справжні паролі користувачів. Він може лише скинути
+            їх, видаливши обліковий запис користувача, після чого користувач зможе зареєструватися знову
+            та обрати новий пароль.
+        </p>
+
+        <div class="hint-links">
+            <a href="index.html">Повернутися до авторизації</a>
+            <a href="user.html">Переглянути сторінку користувача</a>
+        </div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
